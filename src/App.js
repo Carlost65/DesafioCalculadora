@@ -22,48 +22,78 @@ const App = () => {
   }
 
   const handleSumNumbers = () => {
-
     if(firstNumber === '0'){
         setFirstNumber(String(currentNumber));
         setCurrentNumber('0')
         setOperation('+')
     }else {
-      const sum = Number(firstNumber) + Number(currentNumber);
-      setCurrentNumber(String(sum))
-      setOperation('')
+      handleEquals();
+      setOperation('+');
     }
-
   }
 
   const handleMinusNumbers = () => {
-
     if(firstNumber === '0'){
         setFirstNumber(String(currentNumber));
         setCurrentNumber('0')
         setOperation('-')
     }else {
-      const sum = Number(firstNumber) - Number(currentNumber);
-      setCurrentNumber(String(sum))
-      setOperation('')
+      handleEquals();
+      setOperation('-');
     }
+  }
 
+  const handleMultiplyNumbers = () => {
+    if(firstNumber === '0'){
+        setFirstNumber(String(currentNumber));
+        setCurrentNumber('0')
+        setOperation('*')
+    }else {
+      handleEquals();
+      setOperation('*');
+    }
+  }
+
+  const handleDivideNumbers = () => {
+    if(firstNumber === '0'){
+        setFirstNumber(String(currentNumber));
+        setCurrentNumber('0')
+        setOperation('/')
+    }else {
+      handleEquals();
+      setOperation('/');
+    }
+  }
+
+  const handleAddDot = () => {
+    if (!currentNumber.includes('.')) {
+      setCurrentNumber(prev => `${prev}.`)
+    }
   }
 
   const handleEquals = () => {
-
     if(firstNumber !== '0' && operation !== '' && currentNumber !== '0'){
+        let result;
         switch(operation){
           case '+':
-            handleSumNumbers();
+            result = Number(firstNumber) + Number(currentNumber);
             break;
           case '-':
-            handleMinusNumbers();
+            result = Number(firstNumber) - Number(currentNumber);
+            break;
+          case '*':
+            result = Number(firstNumber) * Number(currentNumber);
+            break;
+          case '/':
+            result = Number(firstNumber) / Number(currentNumber);
             break;
           default: 
-            break;
+            return;
         }
+        setCurrentNumber(String(result));
+        setFirstNumber('0');
+        setOperation('');
     }
-
   }
 
   return (
@@ -71,10 +101,10 @@ const App = () => {
       <Content>
         <Input value={currentNumber}/>
         <Row>
-          <Button label="x"/>
-          <Button label="/"/>
+          <Button label="x" onClick={handleMultiplyNumbers}/>
+          <Button label="/" onClick={handleDivideNumbers}/>
           <Button label="c" onClick={handleOnClear}/>
-          <Button label="."/>
+          <Button label="." onClick={handleAddDot}/>
         </Row>
         <Row>
           <Button label="7" onClick={() => handleAddNumber('7')}/>
